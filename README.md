@@ -130,7 +130,7 @@ The dataset is divided chronologically into three partitions:
 
 The split uses unique timestamps to prevent transactions sharing the same timestamp from being separated across partitions.
 
-The final test partition is reserved for the final evaluation after model selection.
+The final test partition was kept untouched during model selection and evaluated only after the Enhanced configuration had been selected.
 
 ## Experimental Results
 
@@ -183,6 +183,26 @@ Five random seeds were evaluated.
 The baseline achieved stronger average ranking metrics, while the enhanced configuration found more synthetic frauds on average within the fixed top-1% alert budget.
 
 These results come from one fixed validation dataset and do not establish statistical significance or generalization across independent datasets.
+
+### Final Test Evaluation
+
+After selecting the Enhanced configuration using validation data, the model was retrained on Train + Validation and evaluated once on the untouched final test partition.
+
+| Metric | Result |
+|---|---:|
+| Training transactions | 40,080 |
+| Test transactions | 9,920 |
+| Synthetic fraud cases in test | 89 |
+| Alerts at 1% budget | 100 |
+| Synthetic fraud cases found | 5 |
+| Precision@1% | 5.00% |
+| Recall@1% | 5.62% |
+| PR-AUC | 0.0230 |
+| ROC-AUC | 0.6585 |
+
+The 100 alerts correspond to rounding up the 1% budget (99.2 transactions). The model identified 5 of the 89 synthetic fraud cases within those alerts. The result is limited and must be interpreted strictly within the synthetic data-generation process.
+
+The Baseline was not evaluated on the final test partition, so these results do not establish that Enhanced outperforms Baseline on unseen data. The final test was used only to evaluate the selected configuration; no features or parameters were adjusted based on its results.
 
 ## Key Findings
 
@@ -274,7 +294,6 @@ Completed work includes:
 
 Further work includes:
 
-- Final evaluation on the reserved test partition.
 - Refinement of the detection and alert prioritization pipeline.
 - Additional testing and production-oriented architecture.
 - Model explainability and monitoring.

@@ -1,0 +1,30 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.env
+*.py[cod]
+*.joblib
+*.pkl
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+models/*
+reports/*
+.DS_Store
+
+# Python package build artifacts
+*.egg-info/
+build/
+dist/
+
+# Auxiliary archives
+*.zip
+
+# Test and coverage artifacts
+.coverage
+.coverage.*
+htmlcov/
+notebooks/01_eda_backup_before_cleanup.ipynb

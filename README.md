@@ -1,5 +1,7 @@
 # Fraud Detection Platform
 
+[![Python CI](https://github.com/leandrofusco/fraud-detection-platform/actions/workflows/python-ci.yml/badge.svg)](https://github.com/leandrofusco/fraud-detection-platform/actions/workflows/python-ci.yml)
+
 An end-to-end machine learning project focused on **unsupervised anomaly detection and suspicious transaction prioritization** in financial environments with scarce or incomplete fraud labels.
 
 Built with Python, scikit-learn and a reproducible synthetic transaction dataset, the project explores behavioral feature engineering, Isolation Forest, business rules, temporal validation and operational alert evaluation.
@@ -269,11 +271,13 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-## Reproducibility
+## Reproducibility and Continuous Integration
 
 The project uses controlled random seeds for synthetic data generation and model experiments.
 
 Chronological partitions and fixed validation procedures are used to support reproducible comparisons.
+
+GitHub Actions runs the automated test suite on pushes to `main`, pull requests targeting `main`, and manual workflow dispatches. The CI workflow checks Python 3.10, 3.11 and 3.12 by installing the project with its development dependencies and running `python -m pytest tests/ -q`.
 
 ## Current Development Status
 
@@ -291,6 +295,7 @@ Completed work includes:
 - Random seed stability analysis.
 - Operational alert analysis.
 - Technical experiment documentation.
+- GitHub Actions CI workflow configured for Python 3.10, 3.11 and 3.12.
 
 Further work includes:
 
